@@ -1,0 +1,24 @@
+{
+  "name": "deliverymind",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test.mjs",
+    "verify": "node --env-file-if-exists=.env verify-live.mjs",
+    "demo": "node record.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource-variable/inter": "^5.2.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "playwright": "1.66.0",
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "prettier": "^3.5.0"
+  }
+}

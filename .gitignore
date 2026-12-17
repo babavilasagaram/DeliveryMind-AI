@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.log
+*.mp4
+SUBMISSION.md
+article.md
+submission-kit/
+*.db*
+*.zip
+.frames/
