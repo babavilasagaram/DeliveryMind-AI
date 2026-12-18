@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img">
+<title>System architecture</title><desc>React sends dispatch actions to Node.js. SQLite holds the ledger. Hindsight returns linked attempts. Local rules rank the candidates. Groq explains the result on request.</desc>
+<defs>
+<radialGradient id="bg" cx="82%" cy="46%" r="82%"><stop stop-color="#104648"/><stop offset="1" stop-color="#071720"/></radialGradient>
+<pattern id="grid" width="104" height="52" patternUnits="userSpaceOnUse"><path d="M0 26 52 0 104 26 52 52Z" stroke="#4e999b" stroke-width="1" fill="none" opacity=".32"/></pattern>
+<linearGradient id="fade"><stop stop-color="#071720"/><stop offset=".46" stop-color="#071720"/><stop offset=".7" stop-color="#071720" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="550" rx="20" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="50" fill="#f5fcff" font-size="31" font-weight="700" >From a delivery attempt to a recommendation</text>
+<rect x="40" y="90" width="300" height="142" rx="13" fill="#0d2631" stroke="#2d515d" stroke-width="2"/>
+<text x="61" y="130" fill="#59ebc4" font-size="25" font-weight="700" >React dashboard</text>
+<text x="61" y="172" fill="#f5fcff" font-size="20" font-weight="400" >Log an outcome</text>
+<text x="61" y="201" fill="#b3cbd5" font-size="20" font-weight="400" >Inspect the evidence</text>
+<rect x="420" y="90" width="350" height="142" rx="13" fill="#0d2631" stroke="#2d515d" stroke-width="2"/>
+<text x="441" y="130" fill="#59ebc4" font-size="25" font-weight="700" >Node.js API</text>
+<text x="441" y="172" fill="#f5fcff" font-size="20" font-weight="400" >Validate requests</text>
+<text x="441" y="201" fill="#b3cbd5" font-size="20" font-weight="400" >Link facts to attempt IDs</text>
+<rect x="850" y="90" width="310" height="142" rx="13" fill="#0d2631" stroke="#2d515d" stroke-width="2"/>
+<text x="871" y="130" fill="#59ebc4" font-size="25" font-weight="700" >SQLite</text>
+<text x="871" y="172" fill="#f5fcff" font-size="20" font-weight="400" >Orders and outcomes</text>
+<text x="871" y="201" fill="#b3cbd5" font-size="20" font-weight="400" >Sync history by bank</text>
+<rect x="40" y="340" width="300" height="142" rx="13" fill="#0d2631" stroke="#2d515d" stroke-width="2"/>
+<text x="61" y="380" fill="#8bc8ff" font-size="25" font-weight="700" >Groq</text>
+<text x="61" y="422" fill="#f5fcff" font-size="20" font-weight="400" >Explain a plan</text>
+<text x="61" y="451" fill="#b3cbd5" font-size="20" font-weight="400" >Only when asked</text>
+<rect x="420" y="340" width="350" height="142" rx="13" fill="#0d2631" stroke="#2d515d" stroke-width="2"/>
+<text x="441" y="380" fill="#59ebc4" font-size="25" font-weight="700" >Local scoring rules</text>
+<text x="441" y="422" fill="#f5fcff" font-size="20" font-weight="400" >Rank times and gates</text>
+<text x="441" y="451" fill="#b3cbd5" font-size="20" font-weight="400" >Flag risk at booking time</text>
+<rect x="850" y="340" width="310" height="142" rx="13" fill="#0d2631" stroke="#2d515d" stroke-width="2"/>
+<text x="871" y="380" fill="#8bc8ff" font-size="25" font-weight="700" >Hindsight</text>
+<text x="871" y="422" fill="#f5fcff" font-size="20" font-weight="400" >Retain and recall</text>
+<text x="871" y="451" fill="#b3cbd5" font-size="20" font-weight="400" >Filter by building</text>
+<path d="M344 158h72" stroke="#59ebc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M-9 -6L0 0 -9 6" stroke="#59ebc4" stroke-width="3" fill="none" transform="translate(416,158) rotate(0)"/>
+<path d="M-9 -6L0 0 -9 6" stroke="#59ebc4" stroke-width="3" fill="none" transform="translate(344,158) rotate(180)"/>
+<path d="M774 158h72" stroke="#59ebc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M-9 -6L0 0 -9 6" stroke="#59ebc4" stroke-width="3" fill="none" transform="translate(846,158) rotate(0)"/>
+<path d="M-9 -6L0 0 -9 6" stroke="#59ebc4" stroke-width="3" fill="none" transform="translate(774,158) rotate(180)"/>
+<path d="M595 235V336" stroke="#59ebc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M-9 -6L0 0 -9 6" stroke="#59ebc4" stroke-width="3" fill="none" transform="translate(595,336) rotate(90)"/>
+<text x="413" y="292" fill="#59ebc4" font-size="20" font-weight="400" >Linked attempts</text>
+<path d="M708 236V280H1005V336" stroke="#8bc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M-9 -6L0 0 -9 6" stroke="#8bc8ff" stroke-width="3" fill="none" transform="translate(708,236) rotate(270)"/>
+<path d="M-9 -6L0 0 -9 6" stroke="#8bc8ff" stroke-width="3" fill="none" transform="translate(1005,336) rotate(90)"/>
+<text x="747" y="268" fill="#8bc8ff" font-size="19" font-weight="400" >Documents / facts</text>
+<path d="M418 412H344" stroke="#8bc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M-9 -6L0 0 -9 6" stroke="#8bc8ff" stroke-width="3" fill="none" transform="translate(344,412) rotate(180)"/>
+<text x="40" y="525" fill="#b3cbd5" font-size="20" font-weight="400" >The API returns the plan, supporting evidence and any requested explanation to the dashboard.</text>
+</g>
+</svg>

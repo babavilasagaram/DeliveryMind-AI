@@ -1,50 +1,71 @@
+![DeliveryMind AI — The next driver starts with what the last one learned.](docs/images/cover.svg)
+
 # DeliveryMind AI
 
-A dispatcher can turn a failed handoff into a better plan for the next driver. This local HackWithHyderabad 4.0 prototype uses synthetic orders in Hyderabad.
+A courier delivers a parcel through Gate 2. On the next shift, will the dispatcher still send someone to Gate 3?
 
-![Dispatch board](preview.png)
+DeliveryMind uses **Hindsight** to retrieve past delivery attempts, scores the evidence to suggest a time and entrance, and lets the dispatcher ask **Groq** why. Each suggestion comes with the records behind it. The dispatcher decides whether to change the booking.
 
-## Run from source
+[Run locally](#run-locally) · [Replay the handoff](#replay-the-handoff) · [Architecture](#architecture) · [Verify live memory](docs/verification.md) · [Technical article](https://www.linkedin.com/pulse/why-our-hindsight-agent-kept-choosing-yesterdays-gate-baba-izwsf/)
 
-Use Node.js 24. From the repository root, run
+![Dispatch board for order 1024 at Skyline Heights showing six Hindsight records, an evening delivery and Gate 3](docs/images/dispatch.png)
+
+## One address, three plans
+
+The prototype starts with **8 synthetic orders and 22 past attempts** in Hyderabad. Aarav missed two noon deliveries. Two evening handoffs succeeded, and the main gate once turned a courier away.
+
+| What the dispatcher knows | Suggested window | Entrance | Inspect |
+| --- | --- | --- | --- |
+| Order #1024 with memory off | 12–2 PM | Main gate | [Original booking](docs/images/memory-off.png) |
+| Previous attempts recalled | 6–8 PM | Gate 3 | [Evidence on the board](docs/images/dispatch.png) |
+| A new successful handoff, recalled for #1032 | **3–5 PM** | **Gate 2** | [Updated recommendation](docs/images/next-order.png) |
+
+**Why does the risk still say High?** The badge describes the scheduled noon window. The suggested afternoon visit is an alternative the dispatcher can confirm with Aarav.
+
+## Run locally
+
+Use **Node.js 24** with npm. No provider keys are needed to replay the example with the local ledger.
 
 ```sh
+git clone https://github.com/babavilasagaram/DeliveryMind-AI.git
+cd DeliveryMind-AI
 npm ci
 npm run build
 npm test
 npm start
 ```
 
-Open the printed URL (default http://127.0.0.1:4173). Stop with Ctrl+C. On Windows, Start-DeliveryMind.cmd starts the server after the first build. The app works offline with a local ledger. Live retrieval and AI responses require the provider setup below.
+Open [localhost on port 4173](http://127.0.0.1:4173) or the address printed by the server. On Windows, [Start-DeliveryMind.cmd](Start-DeliveryMind.cmd) starts the app after the initial build.
 
-Try order **#1024**. With memory off, the driver sees noon and the main gate. Turn memory on to see which attempts support a 6–8 PM delivery through Gate 3. Log a successful 3–5 PM visit at Gate 2, then create a new noon order for Aarav. Inspect the changed plan and its evidence.
+## Replay the handoff
 
-The first run creates delivery.db with eight orders and 22 attempts. Use a new DB_FILE and a new HINDSIGHT_BANK for a clean rehearsal. The demo recording uses a separate temporary in-memory database. Keep the .env file and SQLite files private.
+1. Select **#1024 · Aarav Mehta**. Switch **Memory** off, then on. Inspect the two failed noon attempts under **Memory evidence**.
+2. Choose **Log outcome**. Select **Delivered**, **Gate 2** and **3–5 PM**. Enter “Gate 2 now accepts deliveries. Ring once.” and save once.
+3. Choose **New delivery**, select **Aarav Mehta** again and keep **12–2 PM**. Create the order. On a fresh ledger this is **#1032**.
+4. Check the suggested gate and time. Open **Ask assistant** and ask “Which gate and time? Why did the earlier attempts fail?”
 
-## Live hackathon setup
+For the live path, follow the [provider setup and verification guide](docs/verification.md) before starting. Look for **Hindsight memory** and **Groq · Hindsight**. A **Local** result uses the ledger or built-in answers.
 
-1. Create a dedicated memory bank in [Hindsight](https://hindsight.ai/oss/developer/api/retain). Copy .env.example to .env in the project folder. Enter HINDSIGHT_URL as your instance's API root without /v1/default, HINDSIGHT_BANK as the exact bank ID and HINDSIGHT_API_KEY as its token. For a local service use its base URL, for example http://127.0.0.1:8888. Start with a fresh bank.
-2. Optionally enter a Groq key in GROQ_API_KEY and an available chat model in GROQ_MODEL. The assistant uses [Groq chat completions](https://console.groq.com/docs/openai) when configured. No keys are bundled.
-3. Restart. Opening a plan with memory enabled sends synthetic attempts and driver notes to Hindsight. First ingestion can take up to 90 seconds. Switch the plan off and on after indexing. Check for **Hindsight memory** and expand **Raw Hindsight recall**. A configured connection alone does not prove successful recall. A Local label indicates a rehearsal or fallback. Retry failed calls using the warning button. Verify a new outcome appears in the bank and affects a later order before recording the live submission.
+### Inspect the live results
 
-## How it works
+| Hindsight recalled attempt #1024 | Groq explained the new plan |
+| --- | --- |
+| [![Raw recall for order 1032 includes the successful Gate 2 delivery](docs/images/recall.png)](docs/images/recall.png) | [![Assistant recommends Gate 2 between 3 and 5 PM and distinguishes absence from denied entry](docs/images/assistant.png)](docs/images/assistant.png) |
 
-React renders the queue, assistant, evidence and outcome form. Node serves the built client on loopback and persists a single dispatcher ledger in SQLite. The server sends each unseen event as a document with a stable attempt ID, time and building tag to the [Hindsight HTTP API](https://hindsight.ai/oss/api-reference). [Recall](https://hindsight.ai/oss/developer/api/recall) uses a strict building filter. The server joins returned document IDs or attempt tags to saved outcomes. Only matching evidence feeds the live plan. Local queue badges always use the ledger when enabled, so they can differ from a plan with partial recall. Memory off bypasses retrieval for planning. Logging still preserves outcomes.
+Open either screenshot at full size. The [mobile layout](docs/images/mobile.png) shows a separate offline rehearsal.
 
-Recipient history determines delivery time. Building successes and denied entries inform gate choice across residents. A success earns one point and a relevant failure costs 1.5 points. Each earlier observation is weighted by another factor of 0.55. The highest score wins, with the original choice preferred on ties. An untried alternative can outrank a failed option. Scheduled risk is high for two or more failures in the original slot, medium for one or a denied main gate, otherwise low. These are heuristics, not calibrated probabilities. No model is retrained.
+## Architecture
 
-Ask assistant submits a question with retrieved evidence to Groq if configured. Without it, simple keyword rules summarize times, gates and failures. The dashboard shows recorded attempts only. The route is an illustration. There is no live GPS, automated dispatch, customer messaging, authentication or multi-tenant isolation. Use synthetic notes only. This single-user prototype exposes its entire demo ledger to the local browser.
+![React calls the Node.js API. SQLite stores orders, Hindsight retrieves prior attempts, local rules select a plan and Groq explains it on request.](docs/images/architecture.svg)
 
-## Verification
+- **Time belongs to the recipient.** Only Aarav’s own successful handoffs and missed visits influence his delivery window.
+- **Entrance evidence can cross apartments.** A neighbor’s successful entry can inform gate choice. Their preferred time and driver notes stay out of Aarav’s scoring inputs.
+- **The plan is reproducible.** Given the same linked attempts, the scoring rules produce the same recommendation. Groq receives the chosen plan when the dispatcher asks a question.
 
-- npm test checks scope, scoring, invalid and duplicate writes, restart persistence, mock Hindsight retention, recall and outages.
-- npm run demo requires installed Google Chrome and npm dependencies. It exercises the built interface at desktop and mobile sizes and regenerates demo.mp4 and preview.png with local data. Ports 4197 and 4198 are reserved during recording and tests.
-- server.mjs contains the API and provider adapters. model.js contains fixtures and decision rules. src.jsx and style.css contain the client. API POST routes under /api are state, plan, add and outcome.
+[Follow the request sequence and check the scoring math →](docs/architecture.md)
 
+## Scope
 
-## Verify the two live providers
+Built for **Hack With Hyderabad 4.0**. The repository runs a single dispatcher’s demo on loopback. The browser can read the full synthetic ledger. Use fictional data only. The route is illustrative and the app does not track drivers, contact customers or reschedule deliveries automatically.
 
-Node 24 reads .env at startup. The standard Hindsight Cloud root is https://api.hindsight.ai (verify against your Connect screen). Use the bank ID deliverymind-demo. Check that the separate deliverymind-demo-verification bank is accessible or create it in your account if required. Run Verify-Live.cmd or npm run verify. This uses real provider quota and synthetic fixtures in a separate verification bank with an in-memory SQLite database. The test leaves the verification memories there for inspection. It bypasses the current delivery.db and never prints API keys. A local fallback, missing key or failed assertion returns a nonzero exit code. Run npm test separately for offline tests with simulated provider responses.
-
-Restart the app after changing the configuration. Use the address printed by the launcher. Do not run two servers against the same database at once. Never include .env in a submission. The Git ignore file covers this file but does not prevent cloud backup of the folder.
-
+[Application source](src.jsx) · [Scoring rules](model.js) · [Provider adapters](server.mjs) · [Tests](test.mjs) · [Inter font license](Inter-LICENSE.txt)
